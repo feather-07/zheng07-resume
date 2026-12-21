@@ -566,6 +566,37 @@
       color: #fff;
     }
 
+    .contact-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 24mm;
+      gap: 5mm;
+      align-items: center;
+    }
+
+    .contact-qr {
+      display: grid;
+      justify-items: center;
+      gap: 1.5mm;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .contact-qr img {
+      width: 23mm;
+      height: 23mm;
+      padding: 1.6mm;
+      border-radius: 2mm;
+      background: #fff;
+    }
+
+    .contact-qr span {
+      color: rgba(255, 255, 255, 0.74);
+      font-size: 6.5pt;
+      font-weight: 700;
+      line-height: 1.2;
+      text-align: center;
+    }
+
     .contact-box h2 {
       margin: 0 0 1.3mm;
       font-family: var(--font-display);
@@ -868,13 +899,21 @@ provinceSelect.replaceChildren(...provinceData[country].map(createOption));</div
     </section>
 
     <section class="contact-box">
-      <h2>联系方式</h2>
-      <p>欢迎围绕 Web 前端学习、课程实践与项目交流与我联系。</p>
-      <div class="contact-grid">
-        <div><span>姓名</span><strong>郑鑫羽</strong></div>
-        <div><span>学校</span><strong>大连海洋大学</strong></div>
-        <div><span>电话</span><strong>待补充</strong></div>
-        <div><span>邮箱</span><strong>待补充</strong></div>
+      <div class="contact-layout">
+        <div>
+          <h2>联系方式</h2>
+          <p>欢迎围绕 Web 前端学习、课程实践与项目交流与我联系。</p>
+          <div class="contact-grid">
+            <div><span>姓名</span><strong>郑鑫羽</strong></div>
+            <div><span>学校</span><strong>大连海洋大学</strong></div>
+            <div><span>电话</span><strong>待补充</strong></div>
+            <div><span>邮箱</span><strong>待补充</strong></div>
+          </div>
+        </div>
+        <a class="contact-qr" href="https://feather-07.github.io/zheng-xinyu-resume/" target="_blank" rel="noopener">
+          <img src="./assets/online-qr.png" alt="扫描访问在线简历">
+          <span>扫码访问<br>在线简历</span>
+        </a>
       </div>
     </section>
 

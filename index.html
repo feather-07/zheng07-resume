@@ -1287,6 +1287,49 @@
       font-size: 12px !important;
     }
 
+    .online-card {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 24px;
+      padding: 10px 16px 10px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.08);
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .online-card:hover {
+      border-color: rgba(157, 225, 216, 0.65);
+      background: rgba(255, 255, 255, 0.13);
+      transform: translateY(-2px);
+    }
+
+    .online-card img {
+      width: 78px;
+      height: 78px;
+      padding: 4px;
+      border-radius: 10px;
+      background: #fff;
+    }
+
+    .online-card strong {
+      display: block;
+      color: #f8f4ea;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .online-card span {
+      display: block;
+      max-width: 250px;
+      margin-top: 4px;
+      color: rgba(248, 244, 234, 0.65);
+      font-size: 11px;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
     .site-footer {
       display: flex;
       width: min(calc(100% - 40px), var(--max-width));
@@ -2422,6 +2465,13 @@ function changeProvince() {
             <p>
               欢迎围绕前端学习、课程实践或项目交流与我联系。
             </p>
+            <a class="online-card" href="https://feather-07.github.io/zheng-xinyu-resume/" target="_blank" rel="noopener">
+              <img src="./assets/online-qr.svg" alt="扫描访问郑鑫羽在线简历">
+              <span>
+                <strong>扫码访问在线简历</strong>
+                feather-07.github.io/zheng-xinyu-resume/
+              </span>
+            </a>
           </div>
           <div>
             <dl class="contact-list">

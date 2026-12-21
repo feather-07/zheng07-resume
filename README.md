@@ -30,3 +30,9 @@
 ## 部署为在线网站
 
 整个 `个人简历网站` 文件夹可作为静态站点上传到 GitHub Pages、Gitee Pages、Vercel 或其他静态托管平台。若用于课程实验报告，可在部署后生成访问二维码并附入报告。
+
+## 已发布地址
+
+- 在线网站：https://feather-07.github.io/zheng-xinyu-resume/
+- 仓库地址：https://github.com/feather-07/zheng-xinyu-resume
+- 高清二维码：`assets/online-qr.png`、`assets/online-qr.svg`
