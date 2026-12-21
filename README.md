@@ -1,4 +1,4 @@
-# 郑鑫羽个人简历网站
+# feather个人简历网站
 
 直接用浏览器打开 `index.html` 即可浏览，也可以在 VS Code 中使用 Live Server 预览。
 
@@ -12,14 +12,14 @@
 
 ## 联系方式
 
-- 电话：19741193679
-- 邮箱：zhengxinyu2007@icloud.com
+- 电话：13800138000
+- 邮箱：feather@example.com
 
 ## 导出 PDF
 
 打开页面后点击右上角“打印简历”，会打开专为 A4 排版的 `resume-print.html`，再点击“打印 / 另存为 PDF”即可生成两页简历。
 
-也可以直接使用已导出的 `郑鑫羽-个人简历.pdf`。
+也可以直接使用已导出的 `feather-个人简历.pdf`。
 
 ## 部署为在线网站
 
