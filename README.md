@@ -27,6 +27,6 @@
 
 ## 已发布地址
 
-- 在线网站：https://feather-07.github.io/zheng-xinyu-resume/
-- 仓库地址：https://github.com/feather-07/zheng-xinyu-resume
+- 在线网站：https://feather-07.github.io/zheng07-resume/
+- 仓库地址：https://github.com/feather-07/zheng07-resume
 - 高清二维码：`assets/online-qr.png`、`assets/online-qr.svg`
