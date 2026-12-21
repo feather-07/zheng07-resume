@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>郑鑫羽个人简历打印版</title>
+  <style>
+    :root {
+      --ink: #14262d;
+      --muted: #52656b;
+      --ocean: #0b4b57;
+      --ocean-dark: #073943;
+      --sea: #168e8b;
+      --sea-pale: #e4f2f0;
+      --coral: #cd674e;
+      --gold: #b68437;
+      --line: #d6dfe0;
+      --line-dark: #aebcbf;
+      --paper: #ffffff;
+      --warm: #f6f3ec;
+      --font-sans: "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+      --font-display: "STZhongsong", "FZYaoti", "Microsoft YaHei UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: #d7dedf;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #d7dedf;
+      font-family: var(--font-sans);
+      font-size: 9.4pt;
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 12px 16px;
+      background: rgba(11, 75, 87, 0.96);
+      box-shadow: 0 8px 24px rgba(7, 57, 67, 0.18);
+      color: #fff;
+    }
+
+    .toolbar p {
+      margin: 0;
+      font-size: 13px;
+    }
+
+    .toolbar button,
+    .toolbar a {
+      display: inline-flex;
+      min-height: 36px;
+      align-items: center;
+      padding: 0 14px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--ocean-dark);
+      cursor: pointer;
+      font: 700 13px var(--font-sans);
+      text-decoration: none;
+    }
+
+    .page {
+      position: relative;
+      width: 210mm;
+      height: 297mm;
+      overflow: hidden;
+      margin: 18px auto;
+      padding: 14mm 15mm 13mm;
+      background: var(--paper);
+      box-shadow: 0 16px 48px rgba(23, 43, 49, 0.2);
+    }
+
+    .page + .page {
+      page-break-before: always;
+    }
+
+    .page::after {
+      position: absolute;
+      right: 15mm;
+      bottom: 6.2mm;
+      left: 15mm;
+      padding-top: 2mm;
+      border-top: 0.3mm solid var(--line);
+      color: #7d8c90;
+      content: "郑鑫羽 · 个人简历";
+      font-size: 7.2pt;
+      letter-spacing: 0.06em;
+    }
+
+    .page-number {
+      position: absolute;
+      right: 15mm;
+      bottom: 6.2mm;
+      z-index: 1;
+      color: #7d8c90;
+      font: 700 7.2pt Georgia, serif;
+    }
+
+    .masthead {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 46mm;
+      gap: 9mm;
+      align-items: end;
+      padding-bottom: 6mm;
+      border-bottom: 0.45mm solid var(--ocean);
+    }
+
+    .eyebrow {
+      margin: 0 0 1.5mm;
+      color: var(--coral);
+      font: 700 7.4pt Georgia, serif;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .masthead h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 29pt;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      line-height: 1.08;
+    }
+
+    .masthead .role {
+      margin: 2.2mm 0 0;
+      color: var(--ocean);
+      font-size: 10.2pt;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+
+    .masthead .summary {
+      max-width: 124mm;
+      margin: 2.7mm 0 0;
+      color: var(--muted);
+      font-size: 8.8pt;
+      line-height: 1.62;
+    }
+
+    .monogram {
+      display: grid;
+      width: 30mm;
+      height: 30mm;
+      justify-self: end;
+      place-items: center;
+      border: 0.35mm solid var(--line-dark);
+      border-radius: 50%;
+      background:
+        linear-gradient(145deg, transparent 46%, rgba(22, 142, 139, 0.18) 47% 54%, transparent 55%),
+        #fbfcfa;
+      color: var(--ocean);
+      font: 700 17pt Georgia, serif;
+      letter-spacing: -0.04em;
+    }
+
+    .monogram small {
+      display: block;
+      margin-top: 0.7mm;
+      color: var(--muted);
+      font: 700 6.6pt var(--font-sans);
+      letter-spacing: 0.1em;
+      text-align: center;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 2.5mm;
+      margin: 0 0 3mm;
+      color: var(--ocean);
+      font-size: 9pt;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .section-title::before {
+      width: 5mm;
+      height: 0.55mm;
+      background: var(--coral);
+      content: "";
+    }
+
+    .section-title::after {
+      height: 0.25mm;
+      flex: 1;
+      background: var(--line);
+      content: "";
+    }
+
+    .page-one-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1.52fr) minmax(57mm, 0.88fr);
+      gap: 8mm;
+      margin-top: 6mm;
+    }
+
+    .about-copy {
+      display: grid;
+      grid-template-columns: 19mm 1fr;
+      gap: 3mm;
+      margin-bottom: 5mm;
+      color: var(--muted);
+      font-size: 8.9pt;
+      line-height: 1.66;
+    }
+
+    .about-copy strong {
+      color: var(--ink);
+      font-family: Georgia, serif;
+      font-size: 8.3pt;
+      letter-spacing: 0.04em;
+    }
+
+    .featured-project {
+      padding: 4.4mm;
+      border: 0.3mm solid var(--line);
+      border-radius: 3mm;
+      background: var(--warm);
+    }
+
+    .project-kicker {
+      margin: 0 0 1.2mm;
+      color: var(--coral);
+      font: 700 7pt Georgia, serif;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .featured-project h2,
+    .project-card h2,
+    .timeline-item h2,
+    .award h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 900;
+      line-height: 1.3;
+    }
+
+    .featured-project h2 {
+      font-size: 16pt;
+    }
+
+    .featured-project > p {
+      margin: 2mm 0 0;
+      color: var(--muted);
+      font-size: 8.8pt;
+    }
+
+    .points {
+      display: grid;
+      gap: 1.2mm;
+      margin: 2.6mm 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .points li {
+      position: relative;
+      padding-left: 4.3mm;
+      color: var(--muted);
+      font-size: 8.6pt;
+      line-height: 1.58;
+    }
+
+    .points li::before {
+      position: absolute;
+      top: 2mm;
+      left: 0;
+      width: 1.5mm;
+      height: 1.5mm;
+      border-radius: 50%;
+      background: var(--coral);
+      content: "";
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2mm;
+      margin: 3mm 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .tags li {
+      padding: 0.7mm 2.2mm;
+      border: 0.25mm solid #c8d8d7;
+      border-radius: 999px;
+      background: #fff;
+      color: var(--ocean);
+      font-size: 7.1pt;
+      font-weight: 800;
+    }
+
+    .code-box {
+      margin-top: 3.1mm;
+      padding: 3mm 3.4mm;
+      border-radius: 2.2mm;
+      background: var(--ocean-dark);
+      color: #d9e9e7;
+      font: 7.1pt/1.55 Consolas, "SFMono-Regular", monospace;
+      white-space: pre-wrap;
+    }
+
+    .compact-project {
+      margin-top: 4mm;
+      padding-top: 4mm;
+      border-top: 0.3mm solid var(--line);
+    }
+
+    .compact-project h3 {
+      margin: 0 0 1.4mm;
+      font-family: var(--font-display);
+      font-size: 12.2pt;
+      font-weight: 900;
+      line-height: 1.35;
+    }
+
+    .compact-project p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 8.6pt;
+    }
+
+    .side-stack {
+      display: grid;
+      align-content: start;
+      gap: 5mm;
+    }
+
+    .side-block {
+      padding-bottom: 4.5mm;
+      border-bottom: 0.3mm solid var(--line);
+    }
+
+    .side-block:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .skill-group {
+      padding: 2.7mm 0;
+      border-top: 0.25mm solid var(--line);
+    }
+
+    .skill-group:first-of-type {
+      padding-top: 0;
+      border-top: 0;
+    }
+
+    .skill-group:last-child {
+      padding-bottom: 0;
+    }
+
+    .skill-group h3 {
+      margin: 0 0 1.2mm;
+      color: var(--ink);
+      font: 700 8.2pt Georgia, serif;
+      letter-spacing: 0.03em;
+    }
+
+    .skill-group p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 8.1pt;
+      line-height: 1.55;
+    }
+
+    .fact-list {
+      display: grid;
+      gap: 2.2mm;
+      margin: 0;
+    }
+
+    .fact-list div {
+      display: grid;
+      grid-template-columns: 17mm 1fr;
+      gap: 2mm;
+    }
+
+    .fact-list dt {
+      color: var(--muted);
+      font-size: 7.7pt;
+      font-weight: 700;
+    }
+
+    .fact-list dd {
+      margin: 0;
+      font-size: 8.3pt;
+      font-weight: 800;
+      text-align: right;
+    }
+
+    .continuation-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding-bottom: 4mm;
+      border-bottom: 0.45mm solid var(--ocean);
+    }
+
+    .continuation-head h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 21pt;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+    }
+
+    .continuation-head p {
+      margin: 0;
+      color: var(--muted);
+      font: 700 7.8pt Georgia, serif;
+      letter-spacing: 0.1em;
+    }
+
+    .page-two-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(68mm, 0.9fr);
+      gap: 8mm;
+      margin-top: 6mm;
+    }
+
+    .project-stack {
+      display: grid;
+      gap: 3.5mm;
+    }
+
+    .project-card {
+      padding: 4mm;
+      border: 0.3mm solid var(--line);
+      border-radius: 2.8mm;
+    }
+
+    .project-card h2 {
+      font-size: 13.5pt;
+    }
+
+    .project-card p {
+      margin: 1.5mm 0 0;
+      color: var(--muted);
+      font-size: 8.4pt;
+    }
+
+    .project-card .tags {
+      margin-top: 2.4mm;
+    }
+
+    .timeline {
+      position: relative;
+      display: grid;
+      gap: 4.1mm;
+      margin-left: 1.8mm;
+      padding-left: 5.5mm;
+    }
+
+    .timeline::before {
+      position: absolute;
+      top: 1.5mm;
+      bottom: 1.5mm;
+      left: 0.4mm;
+      width: 0.3mm;
+      background: var(--line-dark);
+      content: "";
+    }
+
+    .timeline-item {
+      position: relative;
+    }
+
+    .timeline-item::before {
+      position: absolute;
+      top: 1.2mm;
+      left: -6.3mm;
+      width: 2.2mm;
+      height: 2.2mm;
+      border: 0.5mm solid #fff;
+      border-radius: 50%;
+      background: var(--coral);
+      box-shadow: 0 0 0 0.25mm var(--line-dark);
+      content: "";
+    }
+
+    .timeline-item time {
+      display: block;
+      margin-bottom: 0.7mm;
+      color: var(--ocean);
+      font: 700 7.3pt Georgia, serif;
+      letter-spacing: 0.04em;
+    }
+
+    .timeline-item h2 {
+      font-family: var(--font-sans);
+      font-size: 9.3pt;
+      line-height: 1.45;
+    }
+
+    .timeline-item p {
+      margin: 1mm 0 0;
+      color: var(--muted);
+      font-size: 8.1pt;
+      line-height: 1.55;
+    }
+
+    .award-list {
+      display: grid;
+      gap: 3.2mm;
+    }
+
+    .award {
+      display: grid;
+      grid-template-columns: 13mm 1fr;
+      gap: 3.2mm;
+      align-items: start;
+      padding: 3.5mm;
+      border: 0.3mm solid var(--line);
+      border-radius: 2.8mm;
+      background: var(--warm);
+    }
+
+    .award-mark {
+      display: grid;
+      width: 11.5mm;
+      height: 11.5mm;
+      place-items: center;
+      border: 0.3mm solid var(--line-dark);
+      border-radius: 50%;
+      color: var(--coral);
+      font: 700 10pt Georgia, serif;
+    }
+
+    .award h2 {
+      font-size: 10.2pt;
+      line-height: 1.45;
+    }
+
+    .award p {
+      margin: 1mm 0 0;
+      color: var(--muted);
+      font-size: 7.7pt;
+      line-height: 1.5;
+    }
+
+    .contact-box {
+      margin-top: 4.5mm;
+      padding: 4mm;
+      border-radius: 2.8mm;
+      background: var(--ocean-dark);
+      color: #fff;
+    }
+
+    .contact-box h2 {
+      margin: 0 0 1.3mm;
+      font-family: var(--font-display);
+      font-size: 12pt;
+    }
+
+    .contact-box p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.74);
+      font-size: 8.1pt;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2mm 5mm;
+      margin-top: 3mm;
+    }
+
+    .contact-grid span {
+      display: block;
+      color: rgba(255, 255, 255, 0.55);
+      font-size: 6.8pt;
+      font-weight: 700;
+    }
+
+    .contact-grid strong {
+      display: block;
+      margin-top: 0.4mm;
+      font-size: 8.3pt;
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 0;
+      }
+
+      html,
+      body {
+        background: #fff !important;
+      }
+
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .toolbar {
+        display: none !important;
+      }
+
+      .page {
+        width: 209.8mm;
+        height: 296mm;
+        margin: 0;
+        box-shadow: none;
+        page-break-inside: avoid;
+      }
+    }
+
+    @media screen and (max-width: 820px) {
+      .page {
+        width: 100%;
+        height: auto;
+        min-height: 297mm;
+        margin: 0;
+        padding: 10mm;
+      }
+
+      .page::after,
+      .page-number {
+        right: 10mm;
+        left: 10mm;
+      }
+
+      .masthead,
+      .page-one-body,
+      .page-two-body {
+        grid-template-columns: 1fr;
+      }
+
+      .monogram {
+        display: none;
+      }
+
+      .toolbar p {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <p>这是适合 A4 投递与打印的两页简历版</p>
+    <button type="button" onclick="window.print()">打印 / 另存为 PDF</button>
+    <a href="./index.html">返回交互式网站</a>
+  </div>
+
+  <article class="page" aria-label="个人简历第一页">
+    <header class="masthead">
+      <div>
+        <p class="eyebrow">Personal Resume · 2026</p>
+        <h1>郑鑫羽</h1>
+        <p class="role">Web 前端 / Python 学习方向 · 大连海洋大学</p>
+        <p class="summary">
+          持续学习 HTML5、CSS3、JavaScript 与 Python，能够把课程实验整理为可运行的页面作品，关注信息层级、表单体验与交互实现。
+        </p>
+      </div>
+      <div class="monogram" aria-hidden="true">
+        <span>ZXY<small>RESUME</small></span>
+      </div>
+    </header>
+
+    <div class="page-one-body">
+      <main>
+        <h2 class="section-title">个人概况</h2>
+        <div class="about-copy">
+          <strong>PROFILE</strong>
+          <span>
+            从 VS Code 中的基础网页实验起步，逐步学习链接与锚点、iframe、图像热区、表格、表单、CSS 层叠与布局，并完成带有 JavaScript 数据联动的综合表单页面。现有网页课程实验与项目共 32 个 HTML 文件。
+          </span>
+        </div>
+
+        <h2 class="section-title">代表项目</h2>
+        <section class="featured-project">
+          <p class="project-kicker">Featured Project · 综合表单</p>
+          <h2>通用会议注册表</h2>
+          <p>
+            使用表格承载会议注册字段，以 CSS 构建焦点态、悬停态和视觉层级，并通过 JavaScript 实现国家与省份/州下拉选项的动态更新。
+          </p>
+          <ul class="points">
+            <li>使用 9 列表格、合并单元格与多种表单控件组织姓名、单位、联系方式和会议费信息。</li>
+            <li>维护中、美、英、日等国家的数据映射，监听国家选择变化后重建省份选项。</li>
+            <li>提供提交、重置、日期、费用单选与响应式页面样式，形成完整表单场景。</li>
+          </ul>
+          <ul class="tags">
+            <li>HTML5 Table</li>
+            <li>CSS Form UI</li>
+            <li>DOM</li>
+            <li>数据联动</li>
+          </ul>
+          <div class="code-box">const country = countrySelect.value;
+provinceSelect.replaceChildren(...provinceData[country].map(createOption));</div>
+        </section>
+
+        <section class="compact-project">
+          <h3>32 个网页基础实验：从知识点到页面结构</h3>
+          <p>
+            在 VS Code 中完成超链接、书签、iframe、图像热区、多媒体、列表、表格、表单、CSS 字体与背景、列表属性、display、三列布局和 JavaScript 入门练习，并保留同一主题的多版本代码用于对比调试。
+          </p>
+          <ul class="tags">
+            <li>HTML5</li>
+            <li>CSS3</li>
+            <li>JavaScript</li>
+            <li>VS Code</li>
+          </ul>
+        </section>
+      </main>
+
+      <aside class="side-stack">
+        <section class="side-block">
+          <h2 class="section-title">专业技能</h2>
+          <div class="skill-group">
+            <h3>HTML5</h3>
+            <p>语义化标签、列表、表格、表单、链接、锚点、iframe、多媒体与图像热区。</p>
+          </div>
+          <div class="skill-group">
+            <h3>CSS3</h3>
+            <p>选择器与优先级、层叠与继承、盒模型、字体与背景、浮动布局、渐变与响应式样式。</p>
+          </div>
+          <div class="skill-group">
+            <h3>JavaScript</h3>
+            <p>DOM 获取、事件监听、数据映射、循环遍历与动态选项生成。</p>
+          </div>
+          <div class="skill-group">
+            <h3>Python / Tools</h3>
+            <p>Python 基础语法与程序设计；使用 VS Code、浏览器开发者工具进行编辑、预览与调试。</p>
+          </div>
+        </section>
+
+        <section class="side-block">
+          <h2 class="section-title">教育背景</h2>
+          <dl class="fact-list">
+            <div>
+              <dt>院校</dt>
+              <dd>大连海洋大学</dd>
+            </div>
+            <div>
+              <dt>学习方向</dt>
+              <dd>Web 前端 / Python</dd>
+            </div>
+            <div>
+              <dt>实践载体</dt>
+              <dd>课程实验与项目</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="side-block">
+          <h2 class="section-title">能力关键词</h2>
+          <ul class="tags">
+            <li>页面结构</li>
+            <li>响应式布局</li>
+            <li>表单体验</li>
+            <li>DOM 交互</li>
+            <li>数据联动</li>
+            <li>代码整理</li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+
+    <span class="page-number">01 / 02</span>
+  </article>
+
+  <article class="page" aria-label="个人简历第二页">
+    <header class="continuation-head">
+      <h1>郑鑫羽 · 续页</h1>
+      <p>PROJECTS / JOURNEY / HONORS / CONTACT</p>
+    </header>
+
+    <div class="page-two-body">
+      <main>
+        <h2 class="section-title">更多项目实践</h2>
+        <div class="project-stack">
+          <section class="project-card">
+            <p class="project-kicker">主题页面 · 内容排版</p>
+            <h2>思政教育知识测试与主题页面</h2>
+            <p>
+              使用标题、分割线、引用、嵌套有序与无序列表组织知识测试内容；通过类、后代、子代与相邻选择器完成字体、颜色、背景与文字修饰，并尝试 ruby 拼音注音和上下分色效果。
+            </p>
+            <ul class="tags">
+              <li>嵌套列表</li>
+              <li>CSS 选择器</li>
+              <li>文字排版</li>
+            </ul>
+          </section>
+
+          <section class="project-card">
+            <p class="project-kicker">布局练习 · 视觉呈现</p>
+            <h2>三列布局与 CSS 图形</h2>
+            <p>
+              使用浮动、盒模型与百分比宽度构建三列页面，综合练习背景图片附着方式、字体属性、列表样式、display 属性和渐变文字，比较不同布局方式的尺寸计算。
+            </p>
+            <ul class="tags">
+              <li>Float</li>
+              <li>盒模型</li>
+              <li>背景与字体</li>
+            </ul>
+          </section>
+        </div>
+      </main>
+
+      <aside>
+        <h2 class="section-title">荣誉与证书</h2>
+        <div class="award-list">
+          <section class="award">
+            <div class="award-mark">3rd</div>
+            <div>
+              <h2>2026 辽宁省大学生华为 ICT 大赛</h2>
+              <p>三等奖 · 基础软件赛道 · 2026.11<br>参赛院校：大连海洋大学<br>指导教师：张海鹏</p>
+            </div>
+          </section>
+          <section class="award">
+            <div class="award-mark">P</div>
+            <div>
+              <h2>NCRE 二级 Python 语言程序设计</h2>
+              <p>全国计算机等级考试 · 成绩：合格 · 2026.09</p>
+            </div>
+          </section>
+        </div>
+      </aside>
+    </div>
+
+    <section style="margin-top:6mm">
+      <h2 class="section-title">学习轨迹与项目实践</h2>
+      <div class="timeline">
+        <section class="timeline-item">
+          <time>交互进阶</time>
+          <h2>通用会议注册表：从静态表单到动态联动</h2>
+          <p>将表格、表单、CSS 视觉状态和 JavaScript 数据映射组合到一个页面中，实现国家切换后对省份/州选项的实时更新，并补充响应式与键盘焦点样式。</p>
+        </section>
+        <section class="timeline-item">
+          <time>基础训练</time>
+          <h2>32 个网页实验：建立 HTML、CSS、JavaScript 基础链路</h2>
+          <p>在 VS Code 中逐项练习超链接、书签、iframe、图像热区、列表、表格、表单控件、CSS 层叠与布局，形成可复用、可对比的代码样例。</p>
+        </section>
+        <section class="timeline-item">
+          <time>能力拓展</time>
+          <h2>Python 语言程序设计：通过 NCRE 二级</h2>
+          <p>于 2026 年 9 月参加全国计算机等级考试二级 Python 语言程序设计并取得合格成绩，为后续脚本处理和程序设计学习建立基础。</p>
+        </section>
+        <section class="timeline-item">
+          <time>2026.11</time>
+          <h2>2026 辽宁省大学生华为 ICT 大赛</h2>
+          <p>参加基础软件赛道并完成竞赛任务，获得辽宁省三等奖。参赛院校为大连海洋大学。</p>
+        </section>
+      </div>
+    </section>
+
+    <section class="contact-box">
+      <h2>联系方式</h2>
+      <p>欢迎围绕 Web 前端学习、课程实践与项目交流与我联系。</p>
+      <div class="contact-grid">
+        <div><span>姓名</span><strong>郑鑫羽</strong></div>
+        <div><span>学校</span><strong>大连海洋大学</strong></div>
+        <div><span>电话</span><strong>待补充</strong></div>
+        <div><span>邮箱</span><strong>待补充</strong></div>
+      </div>
+    </section>
+
+    <span class="page-number">02 / 02</span>
+  </article>
+</body>
+</html>
